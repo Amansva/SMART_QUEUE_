@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartQueue — Hospital</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+
+  <!-- CRITICAL ALERT BANNER (hidden by default) -->
+  <div id="critical-alert" class="critical-alert hidden">
+    <div class="alert-inner">
+      <span class="alert-icon">🚨</span>
+      <span class="alert-text">CRITICAL PATIENT — <strong id="alert-name"></strong> needs immediate attention!</span>
+      <button onclick="dismissAlert()" class="alert-close">✕</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="logo">⚕</div>
+      <div>
+        <div class="header-title">SmartQueue</div>
+        <div class="header-sub">Real-time Hospital Queue System</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill">
+        <span id="status-dot" class="status-dot offline"></span>
+        <span id="status-label">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- LEFT: CURRENT PATIENT -->
+    <section class="panel current-panel">
+      <div class="panel-label">NOW SERVING</div>
+
+      <!-- Empty state -->
+      <div id="no-patient" class="empty-state">
+        <div class="empty-icon">🪑</div>
+        <div class="empty-text">No patients in queue</div>
+        <div class="empty-sub">Waiting for new arrivals…</div>
+      </div>
+
+      <!-- Patient card (hidden until patient arrives) -->
+      <div id="patient-card" class="patient-card hidden">
+        <div class="patient-top">
+          <div class="patient-avatar" id="patient-avatar">?</div>
+          <div class="patient-info">
+            <div id="current-name" class="patient-name">—</div>
+            <div id="current-age" class="patient-age"></div>
+            <div id="current-disease" class="patient-disease"></div>
+          </div>
+          <span id="current-severity" class="severity-badge">—</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="timer-row">
+          <div class="timer-label">Time in consultation</div>
+          <div id="timer" class="timer-display">00:00</div>
+        </div>
+
+        <div class="timer-bar-wrap">
+          <div id="timer-bar" class="timer-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: QUEUE -->
+    <section class="panel queue-panel">
+      <div class="panel-header">
+        <div class="panel-label">WAITING QUEUE</div>
+        <div class="queue-badge"><span id="queue-count">0</span> patients</div>
+      </div>
+
+      <div id="queue" class="queue-list">
+        <div class="empty-queue">Queue is empty</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>SmartQueue v1.0</span>
+    <span>ESP32 + HiveMQ + MQTT</span>
+    <span id="last-update">—</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
